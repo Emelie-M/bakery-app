@@ -57,7 +57,7 @@ $username = $username ?? 'Admin';
                 <hr class="text-secondary my-0">
                 <ul class="nav flex-column px-2 mt-2">
                     <li class="nav-item">
-                        <a class="nav-link active" href="<?= APP_BASE_URL ?>/admin/dashboard">
+                        <a class="nav-link" href="<?= APP_BASE_URL ?>/admin/dashboard">
                             Dashboard
                         </a>
                     </li>
@@ -89,7 +89,12 @@ $username = $username ?? 'Admin';
                 </ul>
                 <hr class="text-secondary">
                 <div class="px-2">
-                    <a class="nav-link text-muted" href="<?= APP_BASE_URL ?>/">
+                    <a class="nav-link" href="<?= APP_BASE_URL ?>/dashboard">
+                        &larr; User Dashboard
+                    </a>
+                </div>
+                <div class="px-2">
+                    <a class="nav-link" href="<?= APP_BASE_URL ?>/">
                         &larr; Back to Store
                     </a>
                 </div>
@@ -102,6 +107,9 @@ $username = $username ?? 'Admin';
                     <h1 class="h2"><?= htmlspecialchars($page_title) ?></h1>
                     <div class="text-muted">
                         Logged in as: <strong><?= htmlspecialchars($username) ?></strong>
+                        <form method="POST" action="<?= APP_BASE_URL ?>/logout">
+                            <button type="submit" class="btn btn-outline-secondary w-100">Logout</button>
+                        </form>
                     </div>
                 </div>
 

@@ -40,6 +40,19 @@ $categories = $data['categories'] ?? [];
     </div>
     <!-- TODO: Add submit button -->
     <br>
+    <div class="form-field">
+        <label for="stock_quantity" class="form-label">Stock</label>
+        <textarea class="form-control" name="stock_quantity" step="1" min="0" required></textarea>
+    </div>
+    <br>
+    <div class="form-field">
+        <label for="featured" class="form-label">Featured</label>
+        <select class="form-control" name="featured" required>
+            <option>No</option>
+            <option>Yes</option>
+        </select>
+    </div>
+    <br>
     <button type="submit" class="btn btn-primary">Create Product</button>
 
     <!-- TODO: Add cancel link back to the admin product list -->

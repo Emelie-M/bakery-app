@@ -13,6 +13,7 @@ ViewHelper::loadAdminHeader($title);
     Create Product
 </a>
 <br>
+<br>
 <div class="table-responsive">
     <table class="table table-striped table-hover">
         <thead>

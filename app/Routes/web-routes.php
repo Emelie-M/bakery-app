@@ -18,6 +18,8 @@ use App\Controllers\UploadController;
 use App\Controllers\AuthController;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\AdminAuthMiddleware;
+use App\Controllers\CategoryController;
+use App\Controllers\UserController;
 
 
 return static function (Slim\App $app): void {
@@ -65,6 +67,8 @@ return static function (Slim\App $app): void {
         // Dashboard route
         $group->get('/dashboard', [AdminDashboardController::class, 'dashboard'])
             ->setName('admin.dashboard');
+        $group->post('/products/{id}/image', [ProductsController::class, 'uploadImage'])
+            ->setName('admin.products.image');
 
         // TODO (future labs): Add CRUD routes for products, categories, orders, users
         $group->get('/products', [ProductsController::class, 'index'])
@@ -80,6 +84,28 @@ return static function (Slim\App $app): void {
         $group->post('/products/{id}/delete', [ProductsController::class, 'delete'])->setName('admin.products.delete');
         $group->get('/upload', [UploadController::class, 'index'])->setName('admin.upload.index');
         $group->post('/upload', [UploadController::class, 'upload'])->setName('admin.upload.process');
+
+        $group->get('/categories', [CategoryController::class, 'index'])
+            ->setName('admin.categories.index');
+        $group->get('/categories/create', [CategoryController::class, 'create'])
+            ->setName('admin.categories.create');
+        $group->post('/categories', [CategoryController::class, 'store'])
+            ->setName('admin.categories.store');
+        $group->get('/categories/{id}/edit', [CategoryController::class, 'edit'])
+            ->setName('admin.categories.edit');
+        $group->post('/categories/{id}', [CategoryController::class, 'update'])
+            ->setName('admin.categories.store');
+        $group->post('/categories/{id}/delete', [CategoryController::class, 'delete'])->setName('admin.categories.delete');
+
+        $group->get('/users', [UserController::class, 'index'])
+            ->setName('admin.users.index');
+        $group->get('/users/{id}/edit', [UserController::class, 'edit'])
+            ->setName('admin.users.edit');
+        $group->post('/users/{id}', [UserController::class, 'update'])
+            ->setName('admin.users.store');
+        $group->post('/users/{id}/delete', [UserController::class, 'delete'])->setName('admin.users.delete');
+        $group->get('/users/{id}/resetpassword', [UserController::class, 'editPassword'])->setName('admin.users.editpassword');
+        $group->post('/users/{id}/resetpassword', [UserController::class, 'resetpassword'])->setName('admin.users.resetpassword');
         // $group->get('/categories', [CategoriesController::class, 'index'])
         //     ->setName('admin.categories.index');
         // $group->get('/orders', [OrdersController::class, 'index'])

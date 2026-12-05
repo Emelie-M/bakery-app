@@ -95,4 +95,80 @@ class UserModel extends BaseModel
             return null;
         }
     }
+
+    public function getAll(): array
+    {
+        $sql = "SELECT * FROM users ORDER BY role ASC, id ASC";
+        return $this->selectAll($sql);
+    }
+
+
+    public function findById(int $id): array|false
+    {
+        $sql = "SELECT * FROM users WHERE ID = :id";
+        $params = [
+            'id' => $id
+        ];
+        if ($this->selectAll($sql, $params) === []) {
+            return false;
+        }
+        return $this->selectAll($sql, $params);
+
+        // TODO: Execute a SELECT query to fetch a single product by ID
+        //       - Return the product as an associative array, or false if not found
+    }
+
+    public function update(int $id, array $data): int
+    {
+        $sql = "UPDATE users SET first_name = :first_name, last_name = :last_name, username = :username, email = :email, role = :role WHERE id = :id";
+        $params = [
+            'first_name' => $data['first_name'],
+            'last_name' => $data['last_name'],
+            'username' => $data['username'],
+            'email' => $data['email'],
+            'role' => $data['role'],
+            'id' => $id
+        ];
+
+        return $this->execute($sql, $params);
+
+
+        // TODO: Execute an UPDATE query
+        //       - Update: category_id, name, price, description
+        //       - Use named parameters (:category_id, :name, :price, :description, :id)
+        //       - Return the number of affected rows
+    }
+
+    public function delete(int $id): int
+    {
+        // TODO: Execute a DELETE query using $this->execute()
+        //       - Use a WHERE clause with named parameter :id
+        //       - Return the number of affected rows
+        $sql = "DELETE FROM users WHERE id = :id";
+
+        $params = [
+            'id' => $id
+        ];
+
+        return $this->execute($sql, $params);
+    }
+
+    public function resetPassword(int $id, string $password): int
+    {
+        if ($password == '') {
+            $password = bin2hex(random_bytes(4));
+        }
+
+
+        $sql = "UPDATE users set password_hash = :password_hash WHERE id = :id";
+
+        $params = [
+            'password_hash' => password_hash($password, PASSWORD_DEFAULT),
+            'id' => $id
+        ];
+
+        FlashMessage::success("Successfully reset user {$id}'s password! New password is: {$password}");
+
+        return $this->execute($sql, $params);
+    }
 }

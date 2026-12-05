@@ -16,7 +16,13 @@ class ProductsModel extends BaseModel
      */
     public function getAll(): array
     {
-        $sql = "SELECT id, name, price, stock_quantity, created_at FROM products ORDER BY created_at DESC";
+        $sql = "SELECT * FROM products ORDER BY created_at DESC";
+        return $this->selectAll($sql);
+    }
+
+    public function getFeaturedProducts(): array
+    {
+        $sql = "SELECT * FROM products WHERE featured = 'yes' ORDER BY created_at DESC";
         return $this->selectAll($sql);
     }
 
@@ -34,12 +40,14 @@ class ProductsModel extends BaseModel
         // TODO: 1. Execute an INSERT query using $this->execute()
         //       - Insert: category_id, name, price, description, created_at
         //       - Use named parameters (:category_id, :name, :price, :description, :created_at)
-        $sql = "INSERT INTO products (category_id, name, price, description) VALUES (:category_id, :name, :price, :description)";
+        $sql = "INSERT INTO products (category_id, name, price, description, stock_quantity, featured) VALUES (:category_id, :name, :price, :description, :stock_quantity, :featured)";
         $params = [
             'category_id' => $data['category_id'],
             'name' => $data['name'],
             'price' => $data['price'],
-            'description' => $data['description']
+            'description' => $data['description'],
+            'stock_quantity' => $data['stock_quantity'],
+            'featured' => $data['featured'],
         ];
 
 
@@ -51,11 +59,14 @@ class ProductsModel extends BaseModel
 
     public function findById(int $id): array|false
     {
-        $sql = "SELECT id, category_id, name, price, description, stock_quantity, created_at FROM products WHERE ID = {$id}";
-        if ($this->selectAll($sql) === []) {
+        $sql = "SELECT * FROM products WHERE ID = :id";
+        $params = [
+            'id' => $id
+        ];
+        if ($this->selectAll($sql, $params) === []) {
             return false;
         }
-        return $this->selectAll($sql);
+        return $this->selectAll($sql, $params);
 
         // TODO: Execute a SELECT query to fetch a single product by ID
         //       - Return the product as an associative array, or false if not found
@@ -63,13 +74,15 @@ class ProductsModel extends BaseModel
 
     public function update(int $id, array $data): int
     {
-        $sql = "UPDATE products SET category_id = :category_id, name = :name, price = :price, description = :description WHERE id = :id";
+        $sql = "UPDATE products SET category_id = :category_id, name = :name, price = :price, description = :description, stock_quantity = :stock_quantity, featured = :featured WHERE id = :id";
         $params = [
             'category_id' => $data['category_id'],
             'name'        => $data['name'],
             'price'       => $data['price'],
             'description' => $data['description'],
-            'id' => $id
+            'id' => $id,
+            'stock_quantity' => $data['stock_quantity'],
+            'featured' => $data['featured']
         ];
 
         return $this->execute($sql, $params);
@@ -107,10 +120,12 @@ class ProductsModel extends BaseModel
             'id' => $productId
         ];
 
-        if ($this->selectAll($sql, $params) === []) {
+        $image = $this->selectOne($sql, $params);
+
+        if ($image === false) {
             return null;
         } else {
-            return $this->selectOne($sql, $params);
+            return $image['file_path'];
         }
     }
 

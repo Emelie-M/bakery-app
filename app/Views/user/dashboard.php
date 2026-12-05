@@ -32,6 +32,12 @@ ViewHelper::loadHeader($title);
                     <form method="POST" action="<?= APP_BASE_URL ?>/logout">
                         <button type="submit" class="btn btn-outline-secondary w-100">Logout</button>
                     </form>
+                    <?php
+                    if ($_SESSION['user_role'] == 'admin') {
+                    ?><a href="<?= APP_BASE_URL ?>/admin/dashboard" class="btn btn-primary">Admin Dashboard</a>
+                    <?php
+                    }
+                    ?>
                 </div>
             </div>
         </div>

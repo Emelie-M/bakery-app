@@ -59,9 +59,10 @@ class ProductsController extends BaseController
         //         and redirect back to 'products.create'
         $name = trim($data['name'] ?? '');
         $price = $data['price'] ?? '';
+        $stock_quantity = $data['stock_quantity'] ?? '';
 
-        if ($name === '' || $price === '' || !is_numeric($price) || $price < 0) {
-            FlashMessage::error('Product name or price is invalid!');
+        if ($name === '' || $price === '' || $stock_quantity === '' || !is_numeric($stock_quantity) || $stock_quantity < 0 || !is_numeric($price) || $price < 0) {
+            FlashMessage::error('Product name, price or stock is invalid!');
 
             return $this->redirect($request, $response, 'admin.products.create');
         }
@@ -72,7 +73,9 @@ class ProductsController extends BaseController
             'category_id' => $data['category_id'],
             'name' => $name,
             'price' => $price,
-            'description' => $data['description']
+            'description' => $data['description'],
+            'stock_quantity' => $stock_quantity,
+            'featured' => $data['featured']
         ];
         $id = $this->productsModel->createAndGetId($dbdata);
         // TODO: 4. Set a success flash message using the FlashMessage helper class
@@ -160,19 +163,49 @@ class ProductsController extends BaseController
         // TODO: 2. Get the uploaded file named 'image' from the request.
         //          If there is none, set an error flash message using the FlashMessage
         //          helper class and redirect back to 'products.edit'.
+        $uploadedFiles = $request->getUploadedFiles();
+        $uploadedFile = $uploadedFiles['image'] ?? null;
 
+        if (!$uploadedFile instanceof UploadedFileInterface) {
+            FlashMessage::error('No image was received. Please choose an image.');
+            return $this->redirect($request, $response, 'admin.products.edit', ['id' => $productId]);
+        }
 
         // TODO: 3. Upload the file using the FileUploadHelper class, with the same
         //          configuration as in Step 5 except:
         //          - 'directory' => APP_BASE_DIR_PATH . '/public/uploads/products'
         //          - 'filenamePrefix' => 'product_'
+        $config = [
+            'directory' => APP_BASE_DIR_PATH . '/public/uploads/products/',
+            'allowedTypes' => [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/gif' => 'gif'
+            ],
+            'maxSize' => 2 * 1024 * 1024,
+            'filenamePrefix' => 'product_'
+        ];
+
+        $result = FileUploadHelper::upload($uploadedFile, $config);
 
         // TODO: 4. If the upload succeeded:
         //          - save 'uploads/products/' followed by the new filename as the
         //            product's primary image
         //          - set a success flash message using the FlashMessage helper class
         //       Otherwise, set an error flash message with the result's message.
+        if ($result->isSuccess()) {
+            $filename = $result->getData();
+
+            // Store the path relative to the public directory.
+            $filePath = 'uploads/products/' . $filename;
+            $this->productsModel->setPrimaryImage($productId, $filePath);
+
+            FlashMessage::success('Product image uploaded successfully!');
+        } else {
+            FlashMessage::error($result->getMessage());
+        }
 
         // TODO: 5. Redirect back to 'products.edit' for this product.
+        return $this->redirect($request, $response, 'admin.products.edit', ['id' => $productId]);
     }
 }
