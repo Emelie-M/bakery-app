@@ -31,7 +31,7 @@ class AuthMiddleware implements MiddlewareInterface
         //       $response = $this->responseFactory->createResponse(302);
         //       return $response->withHeader('Location', $loginUrl);
         $isAuthenticated = $_SESSION['is_authenticated'];
-        if ($isAuthenticated == false) {
+        if ($isAuthenticated === false) {
             FlashMessage::error('Authentication failed!');
             $routeParser = RouteContext::fromRequest($request)->getRouteParser();
             $loginUrl = $routeParser->urlFor('auth.login');

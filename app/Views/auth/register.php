@@ -4,7 +4,15 @@ use App\Helpers\ViewHelper;
 
 $title = $data['title'] ?? "Register";
 ViewHelper::loadHeader($title);
+
+if (isset($_SESSION['is_authenticated'])) {
+    header('Location: ' . APP_BASE_URL . '/dashboard');
+    exit();
+}
+
 ?>
+
+
 
 <div class="row justify-content-center">
     <div class="col-md-6">

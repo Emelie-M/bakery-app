@@ -1,6 +1,7 @@
 <?php
 $page_title = $page_title ?? 'Admin Dashboard';
 $username = $username ?? 'Admin';
+
 ?>
 
 <!DOCTYPE html>

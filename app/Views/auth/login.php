@@ -5,6 +5,12 @@ use App\Helpers\ViewHelper;
 $title = $data['title'] ?? 'Login';
 $identifier = $data['identifier'] ?? '';
 ViewHelper::loadHeader($title);
+
+if (isset($_SESSION['is_authenticated'])) {
+    header('Location: ' . APP_BASE_URL . '/dashboard');
+    exit();
+}
+
 ?>
 
 <div class="row justify-content-center">

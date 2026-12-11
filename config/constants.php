@@ -15,7 +15,7 @@ const APP_VIEWS_PATH = APP_BASE_DIR_PATH . '/app/Views';
 
 const APP_UPLOADS_DIR = APP_BASE_DIR_PATH . '/public/uploads/';
 
-
+const APP_LANG_PATH = APP_BASE_DIR_PATH . '/lang';
 
 //* HTTP response status code.
 const HTTP_OK = 200;

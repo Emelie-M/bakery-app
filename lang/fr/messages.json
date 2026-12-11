@@ -1,0 +1,28 @@
+{
+    "nav": {
+        "home": "Accueil",
+        "products": "Produits",
+        "cart": "Panier"
+    },
+    "home": {
+        "title": "Accueil",
+        "welcome": "Bienvenue dans notre boutique en ligne",
+        "description": "Parcourez nos produits et profitez de vos achats."
+    },
+    "locale": {
+        "en": "English",
+        "fr": "Français",
+        "changed": "La langue a été modifiée.",
+        "invalid": "Cette langue n'est pas disponible."
+    },
+    "flash": {
+        "product_created": "Le produit a été créé.",
+        "product_updated": "Le produit a été mis à jour.",
+        "product_deleted": "Le produit a été supprimé."
+    },
+    "common": {
+        "save": "Enregistrer",
+        "cancel": "Annuler",
+        "delete": "Supprimer"
+    }
+}

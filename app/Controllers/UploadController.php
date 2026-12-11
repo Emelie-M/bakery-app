@@ -62,7 +62,6 @@ class UploadController extends BaseController
         if ($result->isSuccess()) {
             $data = $result->getData();
 
-            dd($data);
             $uploadedFiles = SessionManager::get('uploaded_files', []);
 
             $uploadedFiles[] = $data;

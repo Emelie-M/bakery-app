@@ -27,10 +27,13 @@ class FileUploadHelper
         // TODO: 1. Read the four configuration values from $config, using the defaults above.
         //          If 'directory' or 'allowedTypes' is empty, or 'maxSize' is 0 or less,
         //          return a failure.
-        $directory = $config['directory'] ?? APP_UPLOADS_DIR;
+        $directory = $config['directory'] ?? '';
         $allowedTypes = $config['allowedTypes'] ?? [];
-        $maxSize = $config['maxSize'] ?? 256;
-        $filenamePrefix = $config['filenamePrefix'] ?? '';
+        $maxSize = $config['maxSize'] ?? 0;
+        $filenamePrefix = $config['filenamePrefix'] ?? 'upload_';
+        if ($directory === '' || empty($allowedTypes) || $maxSize <= 0) {
+            return Result::failure('Upload failed!');
+        }
         // TODO: 2. Check the file's upload error code (see the table below).
         $errorCode = $uploadedFile->getError();
         if ($errorCode !== UPLOAD_ERR_OK) {
@@ -38,7 +41,7 @@ class FileUploadHelper
         }
 
         // TODO: 3. Check that the file is not larger than the maximum size.
-        $size = round($uploadedFile->getSize() / (1024 * 1024), 1);
+        $size = round($uploadedFile->getSize());
         if ($size > $maxSize) {
             return Result::failure('File upload failed! The file size exceeds the maximum!');
         }

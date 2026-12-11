@@ -66,7 +66,7 @@ class ProductsModel extends BaseModel
         if ($this->selectAll($sql, $params) === []) {
             return false;
         }
-        return $this->selectAll($sql, $params);
+        return $this->selectOne($sql, $params);
 
         // TODO: Execute a SELECT query to fetch a single product by ID
         //       - Return the product as an associative array, or false if not found
@@ -148,5 +148,42 @@ class ProductsModel extends BaseModel
             'file_path' => $filePath
         ];
         $this->execute($sql, $params);
+    }
+
+    /**
+     * Return the products whose name or description contains $searchTerm,
+     * optionally limited to one category.
+     */
+    public function searchProducts(string $searchTerm = '', ?int $categoryId = null): array
+    {
+        $params = [];
+        // TODO: 1. Build the base query:
+        //          - FROM products p
+        //          - LEFT JOIN categories c ON p.category_id = c.id
+        //          - LEFT JOIN product_images pi ON p.id = pi.product_id AND pi.is_primary = 1
+        //          - Select: p.id, p.name, p.description, p.price, p.stock_quantity,
+        //            c.name AS category_name, c.id AS category_id, pi.file_path AS image_path
+        //          - End with WHERE 1=1, so every filter below can start with AND
+        $sql = "SELECT p.id, p.name, p.description, p.price, p.stock_quantity, c.name AS category_name, c.id AS category_id, pi.file_path AS image_path FROM products p LEFT JOIN categories c ON p.category_id = c.id LEFT JOIN product_images pi ON p.id = pi.product_id AND pi.is_primary = 1 WHERE 1=1";
+
+        // TODO: 2. If $searchTerm is not empty, add this condition and its two parameters:
+        //          AND (p.name LIKE CONCAT('%', :search_name, '%')
+        //               OR p.description LIKE CONCAT('%', :search_desc, '%'))
+        if (!empty($searchTerm)) {
+            $sql .= " AND (p.name LIKE CONCAT('%', :search_name, '%') OR p.description LIKE CONCAT('%', :search_desc, '%'))";
+
+            $params['search_name'] = $searchTerm;
+            $params['search_desc'] = $searchTerm;
+        }
+        // TODO: 3. If $categoryId is greater than 0, add AND p.category_id = :category_id
+        if ($categoryId !== null && $categoryId > 0) {
+            $sql .= " AND p.category_id = :category_id";
+
+            $params['category_id'] = $categoryId;
+        }
+        // TODO: 4. Sort by p.name and return all matching rows.
+        $sql .= " ORDER BY p.name ASC";
+
+        return $this->selectAll($sql, $params);
     }
 }

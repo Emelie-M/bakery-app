@@ -20,6 +20,9 @@ use App\Middleware\AuthMiddleware;
 use App\Middleware\AdminAuthMiddleware;
 use App\Controllers\CategoryController;
 use App\Controllers\UserController;
+use App\Controllers\CartController;
+use App\Controllers\TwoFactorController;
+use App\Controllers\LocaleController;
 
 
 return static function (Slim\App $app): void {
@@ -29,6 +32,26 @@ return static function (Slim\App $app): void {
 
     $app->post('/login', [AuthController::class, 'authenticate'])->setName('auth.authenticate');
     $app->post('/logout', [AuthController::class, 'logout'])->setName('auth.logout');
+
+    $app->post('/locale', [LocaleController::class, 'switch'])
+        ->setName('locale.switch');
+
+    $app->get('/2fa/setup', [TwoFactorController::class, 'showSetup'])
+        ->setName('2fa.setup')
+        ->add(AuthMiddleware::class);
+    $app->post('/2fa/setup', [TwoFactorController::class, 'enable'])
+        ->setName('2fa.enable')
+        ->add(AuthMiddleware::class);
+    $app->get('/2fa/verify', [TwoFactorController::class, 'showVerify'])
+        ->setName('2fa.verify');
+    $app->post('/2fa/verify', [TwoFactorController::class, 'verify'])
+        ->setName('2fa.verify.post');
+    $app->get('/2fa/disable', [TwoFactorController::class, 'showDisable'])
+        ->setName('2fa.disable.show')
+        ->add(AuthMiddleware::class);
+    $app->post('/2fa/disable', [TwoFactorController::class, 'disable'])
+        ->setName('2fa.disable')
+        ->add(AuthMiddleware::class);
 
     $app->get('/dashboard', [AuthController::class, 'dashboard'])
         ->setName('user.dashboard')
@@ -80,7 +103,7 @@ return static function (Slim\App $app): void {
         $group->get('/products/{id}/edit', [ProductsController::class, 'edit'])
             ->setName('admin.products.edit');
         $group->post('/products/{id}', [ProductsController::class, 'update'])
-            ->setName('admin.products.store');
+            ->setName('admin.products.update');
         $group->post('/products/{id}/delete', [ProductsController::class, 'delete'])->setName('admin.products.delete');
         $group->get('/upload', [UploadController::class, 'index'])->setName('admin.upload.index');
         $group->post('/upload', [UploadController::class, 'upload'])->setName('admin.upload.process');
@@ -94,7 +117,7 @@ return static function (Slim\App $app): void {
         $group->get('/categories/{id}/edit', [CategoryController::class, 'edit'])
             ->setName('admin.categories.edit');
         $group->post('/categories/{id}', [CategoryController::class, 'update'])
-            ->setName('admin.categories.store');
+            ->setName('admin.categories.update');
         $group->post('/categories/{id}/delete', [CategoryController::class, 'delete'])->setName('admin.categories.delete');
 
         $group->get('/users', [UserController::class, 'index'])
@@ -102,7 +125,7 @@ return static function (Slim\App $app): void {
         $group->get('/users/{id}/edit', [UserController::class, 'edit'])
             ->setName('admin.users.edit');
         $group->post('/users/{id}', [UserController::class, 'update'])
-            ->setName('admin.users.store');
+            ->setName('admin.users.update');
         $group->post('/users/{id}/delete', [UserController::class, 'delete'])->setName('admin.users.delete');
         $group->get('/users/{id}/resetpassword', [UserController::class, 'editPassword'])->setName('admin.users.editpassword');
         $group->post('/users/{id}/resetpassword', [UserController::class, 'resetpassword'])->setName('admin.users.resetpassword');
@@ -114,7 +137,25 @@ return static function (Slim\App $app): void {
         //     ->setName('admin.users.index');
     })->add(AdminAuthMiddleware::class);
 
+    $app->get('/cart', [CartController::class, 'index'])
+        ->setName('cart.index');
+    $app->post('/cart/add', [CartController::class, 'add'])
+        ->setName('cart.add');
+    $app->post('/cart/update', [CartController::class, 'update'])
+        ->setName('cart.update');
+    $app->post('/cart/remove', [CartController::class, 'remove'])
+        ->setName('cart.remove');
+    $app->post('/cart/clear', [CartController::class, 'clear'])
+        ->setName('cart.clear');
 
+
+
+    $app->get('/api/products/search', [ProductsController::class, 'search'])
+        ->setName('api.products.search');
+    $app->get('/products', [ProductsController::class, 'userIndex'])
+        ->setName('products.public');
+    $app->get('/products/{id:[0-9]+}', [ProductsController::class, 'userShow'])
+        ->setName('products.public.show');
     //* NOTE: Route naming pattern: [controller_name].[method_name]
     $app->get('/', [HomeController::class, 'index'])
         ->setName('home.index');

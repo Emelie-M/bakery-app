@@ -4,10 +4,9 @@ use App\Helpers\ViewHelper;
 
 $title = $data['title'] ?? [];
 ViewHelper::loadAdminHeader($title);
-$user = $data['user'][0] ?? [];
+$user = $data['user'] ?? [];
 //dd($product);
 
-ViewHelper::loadAdminHeader($title);
 ?>
 
 <form method="POST" action="<?= APP_BASE_URL ?>/admin/users/<?= $user['id'] ?>/resetpassword">

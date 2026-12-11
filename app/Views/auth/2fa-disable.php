@@ -1,0 +1,24 @@
+<?php
+
+use App\Helpers\ViewHelper;
+
+$title = $data['title'] ?? '';
+ViewHelper::loadHeader($title);
+?>
+
+<div class="mx-auto" style="max-width: 400px;">
+    <h1>Disable Two-Factor Authentication</h1>
+    <p>Enter your password to confirm.</p>
+
+    <form method="POST" action="<?= APP_BASE_URL ?>/2fa/disable">
+        <div class="mb-3">
+            <label for="password" class="form-label">Password:</label>
+            <input type="password" id="password" name="password" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-danger">Disable 2FA</button>
+        <a href="<?= APP_BASE_URL ?>/dashboard" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+<?php ViewHelper::loadFooter(); ?>

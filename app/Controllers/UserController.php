@@ -71,11 +71,30 @@ class UserController extends BaseController
         $last_name = trim($data['last_name'] ?? '');
         $username = trim($data['username'] ?? '');
         $email = trim($data['email'] ?? '');
+        $user = $this->userModel->findById($id);
 
         if ($first_name === '' || $last_name === '' || $username === '' || $email === '') {
-            FlashMessage::error('First name, last name, email or username is invalid or taken!');
+            FlashMessage::error('First name or last name is invalid!');
 
             return $this->redirect($request, $response, 'admin.users.edit');
+        }
+
+        if ($user['username'] !== $username && $this->userModel->usernameExists($username)) {
+            FlashMessage::error('Username already exists!');
+
+            $uriArgs = [
+                'id' => $id
+            ];
+            return $this->redirect($request, $response, 'admin.users.edit', $uriArgs);
+        }
+
+        if ($user['email'] !== $email && $this->userModel->emailExists($email)) {
+            FlashMessage::error('Email already exists!');
+
+            $uriArgs = [
+                'id' => $id
+            ];
+            return $this->redirect($request, $response, 'admin.users.edit', $uriArgs);
         }
         // TODO: 4. Update the product
         $count = $this->userModel->update($id, $data);
@@ -115,9 +134,12 @@ class UserController extends BaseController
         $user = $this->userModel->findById($id);
         // TODO: 3. If product not found, set an error flash message using the FlashMessage helper class
         //          and redirect to 'products.index'
-        if ($user === false) {
+        if ($user === null) {
             FlashMessage::error('User not found!');
-            return $this->redirect($request, $response, 'admin.users.index');
+            $uriArgs = [
+                'id' => $id
+            ];
+            return $this->redirect($request, $response, 'admin.users.index', $uriArgs);
         }
         // TODO: 4. Fetch all categories
         // TODO: 5. Create a $data array with 'title', 'product', and 'categories' keys

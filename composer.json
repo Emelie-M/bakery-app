@@ -26,7 +26,9 @@
         "fig/http-message-util": "^1.1",
         "monolog/monolog": "^3.9",
         "slim/psr7": "^1.8",
-        "symfony/translation": "^8.1"
+        "symfony/translation": "^8.1",
+        "robthree/twofactorauth": "^3.0",
+        "bacon/bacon-qr-code": "^3.1"
     },
     "autoload": {
         "psr-4": {

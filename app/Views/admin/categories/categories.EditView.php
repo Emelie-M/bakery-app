@@ -7,7 +7,6 @@ ViewHelper::loadAdminHeader($title);
 $category = $data['category'][0] ?? [];
 //dd($product);
 
-ViewHelper::loadAdminHeader($title);
 ?>
 
 <form method="POST" action="<?= APP_BASE_URL ?>/admin/categories/<?= $category['id'] ?>">

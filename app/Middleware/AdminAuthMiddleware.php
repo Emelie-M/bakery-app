@@ -27,7 +27,7 @@ class AdminAuthMiddleware implements MiddlewareInterface
         //       If both checks pass, pass the request on with $handler->handle($request).
         //
         //       Use the same redirect pattern as AuthMiddleware (RouteParser + responseFactory).
-        $isAuthenticated = $_SESSION['is_authenticated'];
+        $isAuthenticated = $_SESSION['is_authenticated'] ?? false;
         if ($isAuthenticated == false) {
             FlashMessage::error('Authentication failed!');
             $routeParser = RouteContext::fromRequest($request)->getRouteParser();

@@ -4,7 +4,9 @@ use App\Helpers\SessionManager;
 use App\Helpers\ViewHelper;
 
 $title = $data['title'] ?? 'Dashboard';
+$has2FA = $data['has2FA'] ?? false;
 ViewHelper::loadHeader($title);
+
 ?>
 
 <h1>User Dashboard</h1>
@@ -24,7 +26,7 @@ ViewHelper::loadHeader($title);
     </div>
 
     <div class="col-md-8">
-        <div class="card">
+        <div class="card mt-4">
             <div class="card-body">
                 <h5 class="card-title">Quick Actions</h5>
                 <div class="d-grid gap-2">
@@ -39,6 +41,21 @@ ViewHelper::loadHeader($title);
                     }
                     ?>
                 </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Two-Factor Authentication</h5>
+
+                <?php if ($has2FA): ?>
+                    <p class="text-success">2FA is enabled. Your account is protected with a second factor.</p>
+                    <a href="<?= APP_BASE_URL ?>/2fa/disable" class="btn btn-outline-danger">Disable 2FA</a>
+                <?php else: ?>
+                    <p class="text-warning">2FA is disabled. Enable it to protect your account even if your password is stolen.</p>
+                    <a href="<?= APP_BASE_URL ?>/2fa/setup" class="btn btn-primary">Enable 2FA</a>
+                <?php endif; ?>
             </div>
         </div>
     </div>

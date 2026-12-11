@@ -1,0 +1,28 @@
+{
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "cart": "Cart"
+  },
+  "home": {
+    "title": "Home",
+    "welcome": "Welcome to our e-commerce store",
+    "description": "Browse our products and enjoy shopping with us."
+  },
+  "locale": {
+    "en": "English",
+    "fr": "Français",
+    "changed": "The language has been changed.",
+    "invalid": "This language is not available."
+  },
+  "flash": {
+    "product_created": "The product has been created.",
+    "product_updated": "The product has been updated.",
+    "product_deleted": "The product has been deleted."
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete"
+  }
+}

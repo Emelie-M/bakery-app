@@ -4,7 +4,7 @@ use App\Helpers\ViewHelper;
 
 $title = $data['title'] ?? [];
 ViewHelper::loadAdminHeader($title);
-$user = $data['user'][0] ?? [];
+$user = $data['user'] ?? [];
 //dd($product);
 
 function isSelectedOption($user, string $value): string
@@ -18,7 +18,6 @@ function isSelectedOption($user, string $value): string
     }
 }
 
-ViewHelper::loadAdminHeader($title);
 ?>
 
 <form method="POST" action="<?= APP_BASE_URL ?>/admin/users/<?= $user['id'] ?>">
@@ -27,22 +26,22 @@ ViewHelper::loadAdminHeader($title);
     <!-- TODO: Add input field for product name (pre-populated with $product['name']) -->
     <div class="form-field">
         <label for="first_name" class="form-label">First Name</label>
-        <textarea class="form-control" name="first_name" required><?= $user['first_name'] ?></textarea>
+        <textarea class="form-control" name="first_name" required><?= hs($user['first_name']) ?></textarea>
     </div>
     <br>
     <div class="form-field">
         <label for="last_name" class="form-label">Last Name</label>
-        <textarea class="form-control" name="last_name" required><?= $user['last_name'] ?></textarea>
+        <textarea class="form-control" name="last_name" required><?= hs($user['last_name']) ?></textarea>
     </div>
     <br>
     <div class="form-field">
         <label for="username" class="form-label">Username</label>
-        <textarea class="form-control" name="username" required><?= $user['username'] ?></textarea>
+        <textarea class="form-control" name="username" required><?= hs($user['username']) ?></textarea>
     </div>
     <br>
     <div class="form-field">
         <label for="email" class="form-label">Email</label>
-        <textarea class="form-control" name="email" required><?= $user['email'] ?></textarea>
+        <textarea class="form-control" name="email" required><?= hs($user['email']) ?></textarea>
     </div>
     <br>
     <!-- TODO: Add input field for price (pre-populated with $product['price']) -->

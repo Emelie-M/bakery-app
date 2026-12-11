@@ -9,10 +9,12 @@ use PDOException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use App\Helpers\SessionManager;
+use App\Helpers\AuthSession;
+use App\Domain\Models\TwoFactorAuthModel;
 
 class AuthController extends BaseController
 {
-    public function __construct(Container $container, private UserModel $userModel)
+    public function __construct(Container $container, private UserModel $userModel, private TwoFactorAuthModel $twoFactorModel)
     {
         parent::__construct($container);
     }
@@ -112,7 +114,7 @@ class AuthController extends BaseController
                 return $this->render($response, "auth/register.php", $data)->withStatus(422);
             }
             FlashMessage::success('Your account has been created. You can now log in.');
-            return $this->render($response, "auth/login.php");
+            return $this->redirect($request, $response, 'auth.login');
         }
     }
 
@@ -152,14 +154,24 @@ class AuthController extends BaseController
         } else {
             $user = $this->userModel->verifyCredentials($identifier, $password);
         }
+        // TODO: If the user has 2FA enabled, start a pending login instead of logging
+        //       the user in, and send them to the code form (see How the Login Works).
+        if ($this->twoFactorModel->isEnabled($user['id'])) {
+            session_regenerate_id(true);
+
+            unset($_SESSION['user_id']);
+            unset($_SESSION['user_email']);
+            unset($_SESSION['user_name']);
+            unset($_SESSION['user_role']);
+            unset($_SESSION['is_authenticated']);
+
+            $_SESSION['2fa_pending_user_id'] = (int) $user['id'];
+
+            return $this->redirect($request, $response, '2fa.verify');
+        }
+
         // TODO: Protect the new login against session fixation (see Step 2).
-        SessionManager::regenerate();
-        // TODO: Store the user in the session (see the Session Keys table below).
-        $_SESSION['user_id'] = $user['id'];
-        $_SESSION['user_email'] = $user['email'];
-        $_SESSION['user_name'] = $user['first_name'] . ' ' . $user['last_name'];
-        $_SESSION['user_role'] = $user['role'];
-        $_SESSION['is_authenticated'] = true;
+        AuthSession::login($user);
         // TODO: Welcome the user and send them to the dashboard that matches their role.
         $name = $user['first_name'];
         $role = $user['role'];
@@ -183,6 +195,8 @@ class AuthController extends BaseController
         unset($_SESSION['user_name']);
         unset($_SESSION['user_role']);
         unset($_SESSION['is_authenticated']);
+        unset($_SESSION['2fa_pending_user_id']);
+        unset($_SESSION['2fa_attempts']);
         // TODO: Show "You have been logged out." and send the user to the login form.
         FlashMessage::success('You have been logged out.');
         return $this->redirect($request, $response, 'auth.login');
@@ -194,8 +208,10 @@ class AuthController extends BaseController
     public function dashboard(Request $request, Response $response, array $args): Response
     {
         // TODO: Render 'user/dashboard.php' with 'title' => 'Dashboard'
+        $userId = $_SESSION['user_id'];
         $data = [
-            'title' => 'Dashboard'
+            'title' => 'Dashboard',
+            'has2FA' => $this->twoFactorModel->isEnabled($userId)
         ];
         return $this->render($response, "user/dashboard.php", $data);
     }

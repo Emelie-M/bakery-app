@@ -39,7 +39,17 @@ class UserModel extends BaseModel
      */
     public function findByEmail(string $email): ?array
     {
-        return $this->selectOne('SELECT * FROM users WHERE email = :email', ['email' => $email]) ?: null;
+        $sql = "SELECT * FROM users WHERE email = :email";
+
+        $params = [
+            'email' => $email
+        ];
+
+        if ($this->selectOne($sql, $params) === false) {
+            return null;
+        } else {
+            return $this->selectOne($sql, $params);
+        }
     }
 
     /**
@@ -47,7 +57,17 @@ class UserModel extends BaseModel
      */
     public function findByUsername(string $username): ?array
     {
-        return $this->selectOne('SELECT * FROM users WHERE username = :username', ['username' => $username]) ?: null;
+        $sql = "SELECT * FROM users WHERE username = :username";
+
+        $params = [
+            'username' => $username
+        ];
+
+        if ($this->selectOne($sql, $params) === false) {
+            return null;
+        } else {
+            return $this->selectOne($sql, $params);
+        }
     }
 
     /**
@@ -55,7 +75,11 @@ class UserModel extends BaseModel
      */
     public function emailExists(string $email): bool
     {
-        return $this->findByEmail($email) !== null;
+        if ($this->findByEmail($email) !== null) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /**
@@ -63,7 +87,11 @@ class UserModel extends BaseModel
      */
     public function usernameExists(string $username): bool
     {
-        return $this->findByUsername($username) !== null;
+        if ($this->findByUsername($username) !== null) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /**
@@ -103,19 +131,19 @@ class UserModel extends BaseModel
     }
 
 
-    public function findById(int $id): array|false
+    public function findById(int $id): ?array
     {
-        $sql = "SELECT * FROM users WHERE ID = :id";
+        $sql = "SELECT * FROM users WHERE id = :id";
+
         $params = [
             'id' => $id
         ];
-        if ($this->selectAll($sql, $params) === []) {
-            return false;
-        }
-        return $this->selectAll($sql, $params);
 
-        // TODO: Execute a SELECT query to fetch a single product by ID
-        //       - Return the product as an associative array, or false if not found
+        if ($this->selectOne($sql, $params) === false) {
+            return null;
+        } else {
+            return $this->selectOne($sql, $params);
+        }
     }
 
     public function update(int $id, array $data): int

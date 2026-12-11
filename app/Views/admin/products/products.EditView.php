@@ -5,7 +5,7 @@ use App\Helpers\ViewHelper;
 $title = $data['title'] ?? [];
 ViewHelper::loadAdminHeader($title);
 $categories = $data['categories'] ?? [];
-$product = $data['product'][0] ?? [];
+$product = $data['product'] ?? [];
 $image = $data['image'] ?? null;
 //dd($product);
 
@@ -20,7 +20,6 @@ function isSelectedOption($product, string $value): string
     }
 }
 
-ViewHelper::loadAdminHeader($title);
 ?>
 
 <form method="POST" action="<?= APP_BASE_URL ?>/admin/products/<?= $product['id'] ?>">

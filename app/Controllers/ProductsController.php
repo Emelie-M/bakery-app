@@ -9,12 +9,14 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use App\Helpers\FlashMessage;
 use App\Helpers\FileUploadHelper;
 use Psr\Http\Message\UploadedFileInterface;
+use App\Helpers\Core\JsonRenderer;
 
 class ProductsController extends BaseController
 {
     public function __construct(
         Container $container,
-        private ProductsModel $productsModel
+        private ProductsModel $productsModel,
+        private JsonRenderer $jsonRenderer
     ) {
         parent::__construct($container);
     }
@@ -79,7 +81,7 @@ class ProductsController extends BaseController
         ];
         $id = $this->productsModel->createAndGetId($dbdata);
         // TODO: 4. Set a success flash message using the FlashMessage helper class
-        FlashMessage::success('Product successfully created!');
+        FlashMessage::success(trans('flash.product_created'));
         // TODO: 5. Redirect to the product list ('products.index')
         return $this->redirect($request, $response, 'admin.products.index');
     }
@@ -129,7 +131,7 @@ class ProductsController extends BaseController
         // TODO: 4. Update the product
         $count = $this->productsModel->update($id, $data);
         // TODO: 5. Set a success flash message using the FlashMessage helper class
-        FlashMessage::success("{$count} Product(s) successfully updated!");
+        FlashMessage::success(trans('flash.product_updated'));
         // TODO: 6. Redirect to the product list ('products.index')
         return $this->redirect($request, $response, 'admin.products.index');
     }
@@ -141,7 +143,7 @@ class ProductsController extends BaseController
         // TODO: 2. Delete the product
         $this->productsModel->delete($id);
         // TODO: 3. Set a success flash message using the FlashMessage helper class
-        FlashMessage::success("Successfully deleted product {$id}!");
+        FlashMessage::success(trans('flash.product_deleted'));
         // TODO: 4. Redirect to the product list ('products.index')
         return $this->redirect($request, $response, 'admin.products.index');
     }
@@ -207,5 +209,96 @@ class ProductsController extends BaseController
 
         // TODO: 5. Redirect back to 'products.edit' for this product.
         return $this->redirect($request, $response, 'admin.products.edit', ['id' => $productId]);
+    }
+
+    /**
+     * Search products (GET /api/products/search?q=...&category=...).
+     */
+    public function search(Request $request, Response $response, array $args): Response
+    {
+        // TODO: 1. Read the 'q' and 'category' query parameters.
+        //          - q: trimmed, or an empty string if missing
+        //          - category: an int if present, otherwise null
+        $queryParams = $request->getQueryParams();
+
+        $searchTerm = '';
+
+        if (isset($queryParams['q'])) {
+            $searchTerm = trim($queryParams['q']);
+        }
+
+        $categoryId = null;
+
+        if (isset($queryParams['category'])) {
+            $categoryId = (int) $queryParams['category'];
+        }
+        // TODO: 2. If the search term is longer than 100 characters, keep only the
+        //          first 100 (see the hint).
+        if (mb_strlen($searchTerm) > 100) {
+            $searchTerm = mb_substr($searchTerm, 0, 100);
+        }
+        // TODO: 3. Search the products with the model method from Step 1.
+        $products = $this->productsModel->searchProducts($searchTerm, $categoryId);
+        // TODO: 4. Return a JSON response with the keys:
+        //          'success' => true, 'count', 'query', 'category_id', and 'products'.
+        $data = [
+            'success' => true,
+            'count' => count($products),
+            'query' => $searchTerm,
+            'category_id' => $categoryId,
+            'products' => $products
+        ];
+        return $this->jsonRenderer->json($response, $data);
+    }
+
+    /**
+     * Display the public product list (GET /products).
+     */
+    public function userIndex(Request $request, Response $response, array $args): Response
+    {
+        // TODO: 1. Get all products with their category name and primary image.
+        //          searchProducts() from Step 1, called without a search term or
+        //          category, returns exactly that.
+        $products = $this->productsModel->searchProducts();
+        // TODO: 2. Get all categories for the filter dropdown (getAllCategories()
+        //          from Lab 5 already does this).
+        $categories = $this->productsModel->getAllCategories();
+        // TODO: 3. Render 'products/userProductIndexView.php' with the keys
+        //          'title' => 'Products', 'products', and 'categories'.
+        $data = [
+            'title' => 'Products',
+            'products' => $products,
+            'categories' => $categories
+        ];
+
+        return $this->render($response, 'products/userProductIndexView.php', $data);
+    }
+
+    /**
+     * Display one product (GET /products/{id}).
+     */
+    public function userShow(Request $request, Response $response, array $args): Response
+    {
+        // TODO: 1. Fetch the product whose ID is in the route arguments (findById() from Lab 6).
+        //          If it does not exist, set an error flash message using the FlashMessage
+        //          helper class and redirect to 'products.public'.
+        $id = $args['id'];
+        $product = $this->productsModel->findById($id);
+
+        if ($product === false) {
+            FlashMessage::error('Product not found!');
+            return $this->redirect($request, $response, 'products.public');
+        }
+        // TODO: 2. Get its primary image path (getPrimaryImage() from Lab 7).
+        $image = $this->productsModel->getPrimaryImage($id);
+        // TODO: 3. Render 'products/userProductShowView.php' with the keys
+        //          'title' (the product's name), 'product', and 'image'.
+        $data = [
+            'title' => $product['name'],
+            'product' => $product,
+            'image' => $image
+        ];
+
+        return $this->render($response, 'products/userProductShowView.php', $data);
     }
 }
