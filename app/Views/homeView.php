@@ -70,9 +70,9 @@ ViewHelper::loadHeader($page_title);
         </div>
         <div class="carousel-item">
             <div class="d-flex flex-column justify-content-center text-end bg-subtle-warning p-9 bg-3 rounded-5 slides" style="min-height: 320px;">
-                <h3>About us</h3>
-                <p class="fg-emphasis-secondary mb-3">Combine custom content with controls, indicators, and the overlay layout.</p>
-                <div><a class="btn-solid theme-inverse" href="#">Browse examples</a></div>
+                <h3><?= hs(trans('home.about')) ?></h3>
+                <p class="fg-emphasis-secondary mb-3"><?= hs(trans('home.aboutDesc')) ?></p>
+                <div><a class="btn-solid theme-inverse" href="#"><?= hs(trans('home.aboutBtn')) ?></a></div>
             </div>
         </div>
     </div>
@@ -91,21 +91,37 @@ ViewHelper::loadHeader($page_title);
 <!--Thinking about a review section ?-->
 <div id="carouselMultiple" class="carousel slide" data-bs-ends="stop" style="--bs-carousel-items: 3; --bs-carousel-items-gap: 1rem;">
     <div class="d-flex justify-content-between align-items-center">
-        <h2 class="mb-0">Reviews</h2>
+        <h2 class="mb-0"><?= hs(trans('home.review')) ?></h2>
     </div>
     <div class="carousel-inner reviewBase">
         <div class="carousel-item review active">
-            <h4>Review</h4>
-            <p>Super super super delicious. love it so much</p>
+            <h4><?= hs(trans('home.review1')) ?></h4>
+            <p><?= hs(trans('home.review1Desc')) ?></p>
         </div>
         <div class="carousel-item review">
-            <h4>Review</h4>
+            <h4><?= hs(trans('home.review2')) ?></h4>
+            <p><?= hs(trans('home.review2Desc')) ?></p>
         </div>
-        <div class="carousel-item review"><img src="..." class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item review"><img src="..." class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item review"><img src="..." class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item review"><img src="..." class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item review"><img src="..." class="d-block w-100 rounded-5" alt="..."></div>
+        <div class="carousel-item review">
+            <h4><?= hs(trans('home.review3')) ?></h4>
+            <p><?= hs(trans('home.review3Desc')) ?></p>
+        </div>
+        <div class="carousel-item review">
+            <h4><?= hs(trans('home.review4')) ?></h4>
+            <p><?= hs(trans('home.review4Desc')) ?></p>
+        </div>
+        <div class="carousel-item review">
+            <h4><?= hs(trans('home.review5')) ?></h4>
+            <p><?= hs(trans('home.review5Desc')) ?></p>
+        </div>
+        <div class="carousel-item review">
+            <h4><?= hs(trans('home.review6')) ?></h4>
+            <p><?= hs(trans('home.review6Desc')) ?></p>
+        </div>
+        <div class="carousel-item review">
+            <h4><?= hs(trans('home.review7')) ?></h4>
+            <p><?= hs(trans('home.review7Desc')) ?></p>
+        </div>
     </div>
     <div>
         <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
@@ -119,8 +135,8 @@ ViewHelper::loadHeader($page_title);
     </div>
 </div>
 <!--About us section-->
-<h2>About us</h2>
-<p> </p>
+<h2><?= hs(trans('home.about')) ?></h2>
+<p><?= hs(trans('home.aboutDesc2')) ?></p>
 <?php
 
 ViewHelper::loadJsScripts();
