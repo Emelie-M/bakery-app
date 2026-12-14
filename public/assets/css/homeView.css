@@ -65,3 +65,32 @@
     margin-left: 5em;
     border: 0.2em solid #907e65;
 }
+
+/*Carousel slide */
+.carousel {
+    height: 40em;
+}
+.carousel-inner {
+    height: 30em;
+}
+
+.slides {
+    height: 30em;
+    color: white;
+    background-color: #8b5e3c6e;
+}
+
+.slideBTN {
+    margin-bottom: 2em;
+}
+
+/*review section*/
+.reviewBase {
+    height: 15em;
+}
+
+.review {
+    background-color: #d6998a80;
+    width: 1em;
+    height: 10em;
+}

@@ -16,6 +16,7 @@ body {
     font-weight: 400;
     font-style: italic;
     color: #907e65;
+    border-bottom: 0.5em #907e65 solid;
 }
 
 .header > a {
