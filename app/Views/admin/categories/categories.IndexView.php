@@ -2,7 +2,7 @@
 
 use App\Helpers\ViewHelper;
 
-$title = $data['title'] ?? 'Admin Dashboard';
+$title = $data['title'] ?? 'Categories';
 $categories = $data['categories'] ?? [];
 ViewHelper::loadAdminHeader($title);
 ?>
