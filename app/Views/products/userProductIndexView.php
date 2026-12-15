@@ -8,6 +8,15 @@ $products = $data['products'] ?? [];
 ViewHelper::loadHeader($title);
 ?>
 
+    <!--div class="card" style="width: 18rem;">
+    <div class="card-body">
+        <img src="..." class="card-img" alt="...">
+        <h5 class="mt-2 mb-0">Image within the body</h5>
+        <p class="card-text fg-2">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+        <small class="fg-3">Last updated 3 mins ago</small>
+    </div>
+</div>
+</nav>
 <div class="container my-4">
     <h1 class="mb-4">Browse Products</h1>
 
@@ -72,13 +81,13 @@ ViewHelper::loadHeader($title);
             </div>
         <?php endforeach; ?>
     </div>
-</div>
+    </div>
 
-<!-- Pass the base URL to JavaScript -->
-<script>
-    window.APP_BASE_URL = '<?= APP_BASE_URL ?>';
-</script>
+    <!-- Pass the base URL to JavaScript -->
+    <script>
+        window.APP_BASE_URL = '<?= APP_BASE_URL ?>';
+    </script>
 
-<script src="<?= APP_BASE_URL ?>/public/js/product-search.js"></script>
+    <script src="<?= APP_BASE_URL ?>/public/js/product-search.js"></script>
 
-<?php ViewHelper::loadFooter(); ?>
+    <?php ViewHelper::loadFooter(); ?>
