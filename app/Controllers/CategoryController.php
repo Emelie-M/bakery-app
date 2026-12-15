@@ -28,7 +28,7 @@ class CategoryController extends BaseController
         $category = $this->categoryModel->getAll();
         // TODO: 2. Create a $data array with 'title' and 'products' keys
         $data = [
-            'title' => 'Admin Dashboard',
+            'title' => 'Categories',
             'categories' => $category
         ];
         // TODO: 3. Render the view 'admin/products/products.IndexView.php' and pass $data

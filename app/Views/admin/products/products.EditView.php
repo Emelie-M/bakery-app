@@ -91,7 +91,7 @@ function isSelectedOption($product, string $value): string
                 <input type="file" class="form-control" id="image" name="image"
                     accept="image/jpeg,image/png,image/gif" required>
             </div>
-            <button type="submit" class="btn btn-secondary">Upload Image</button>
+            <button type="submit" class="btn btn-primary">Upload Image</button>
         </form>
     </div>
 </div>

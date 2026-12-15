@@ -30,7 +30,7 @@ class ProductsController extends BaseController
         $products = $this->productsModel->getAll();
         // TODO: 2. Create a $data array with 'title' and 'products' keys
         $data = [
-            'title' => 'Admin Dashboard',
+            'title' => 'Products',
             'products' => $products
         ];
         // TODO: 3. Render the view 'admin/products/products.IndexView.php' and pass $data
