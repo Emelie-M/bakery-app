@@ -1,6 +1,6 @@
 <?php
 $page_title = $page_title ?? 'Admin Dashboard';
-$username = $username ?? 'Admin';
+$username = $_SESSION['user_name'] ?? 'Admin';
 
 ?>
 
@@ -73,7 +73,7 @@ $username = $username ?? 'Admin';
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= APP_BASE_URL ?>/admin/orders">
+                        <a class="nav-link" href="<?= APP_BASE_URL ?>/admin/transactions">
                             Orders
                         </a>
                     </li>
@@ -83,8 +83,8 @@ $username = $username ?? 'Admin';
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= APP_BASE_URL ?>/admin/upload">
-                            File Upload
+                        <a class="nav-link" href="<?= APP_BASE_URL ?>/admin/customers">
+                            Customers
                         </a>
                     </li>
                 </ul>

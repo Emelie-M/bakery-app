@@ -7,9 +7,6 @@ use DI\Container;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use App\Helpers\FlashMessage;
-use App\Helpers\FileUploadHelper;
-use Psr\Http\Message\UploadedFileInterface;
-use App\Helpers\Core\JsonRenderer;
 
 class CartController extends BaseController
 {
@@ -21,7 +18,7 @@ class CartController extends BaseController
     }
 
     /**
-     * Display the list of all products.
+     * Display the shopping cart.
      */
     public function index(Request $request, Response $response, array $args): Response
     {
@@ -41,6 +38,7 @@ class CartController extends BaseController
             'itemCount' => $itemCount,
             'grandTotal' => $grandTotal
         ];
+
         return $this->render($response, 'cart/cartIndexView.php', $data);
     }
 
@@ -49,7 +47,7 @@ class CartController extends BaseController
         $data = $request->getParsedBody();
         $productId = $data['product_id'] ?? 0;
 
-        if (!$productId > 0) {
+        if ($productId <= 0) {
             FlashMessage::error('Invalid product ID!');
             return $this->redirect($request, $response, 'cart.index');
         }
@@ -62,8 +60,6 @@ class CartController extends BaseController
         }
 
         $cart = $_SESSION['cart'] ?? [];
-
-        $newQuantity = 0;
 
         if (isset($cart[$productId])) {
             $newQuantity = $cart[$productId]['quantity'] + 1;
@@ -106,6 +102,7 @@ class CartController extends BaseController
 
         if ($quantity <= 0) {
             unset($cart[$productId]);
+
             FlashMessage::success("Product was removed from your cart.");
         } else {
             $product = $this->productsModel->findById($productId);
@@ -123,6 +120,7 @@ class CartController extends BaseController
                 FlashMessage::success("Item quantity successfully updated!");
             }
         }
+
         $_SESSION['cart'] = $cart;
 
         return $this->redirect($request, $response, 'cart.index');
@@ -140,7 +138,7 @@ class CartController extends BaseController
 
             $_SESSION['cart'] = $cart;
 
-            FlashMessage::success("product was removed from your cart.");
+            FlashMessage::success("Product was removed from your cart.");
         } else {
             FlashMessage::error('This product is not in your cart.');
         }
@@ -151,7 +149,9 @@ class CartController extends BaseController
     public function clear(Request $request, Response $response, array $args): Response
     {
         unset($_SESSION['cart']);
+
         FlashMessage::success('Your cart has been cleared.');
+
         return $this->redirect($request, $response, 'cart.index');
     }
 }

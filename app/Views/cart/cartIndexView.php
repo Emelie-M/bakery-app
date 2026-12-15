@@ -96,9 +96,15 @@ ViewHelper::loadHeader($title);
                 </button>
             </form>
 
-            <a href="<?= APP_BASE_URL ?>/products" class="btn btn-secondary">
-                Continue Shopping
-            </a>
+            <div>
+                <a href="<?= APP_BASE_URL ?>/products" class="btn btn-secondary">
+                    Continue Shopping
+                </a>
+
+                <a href="<?= APP_BASE_URL ?>/checkout" class="btn btn-primary">
+                    Checkout
+                </a>
+            </div>
         </div>
 
     <?php endif; ?>

@@ -23,6 +23,9 @@ use App\Controllers\UserController;
 use App\Controllers\CartController;
 use App\Controllers\TwoFactorController;
 use App\Controllers\LocaleController;
+use App\Controllers\CheckoutController;
+use App\Controllers\TransactionsController;
+use App\Controllers\CustomersController;
 
 
 return static function (Slim\App $app): void {
@@ -35,6 +38,14 @@ return static function (Slim\App $app): void {
 
     $app->post('/locale', [LocaleController::class, 'switch'])
         ->setName('locale.switch');
+
+    $app->get('/checkout', [CheckoutController::class, 'index'])
+        ->setName('checkout.index');
+
+    $app->post('/checkout', [CheckoutController::class, 'submit'])
+        ->setName('checkout.submit');
+    $app->get('/checkout/confirmation', [CheckoutController::class, 'confirmation'])
+        ->setName('checkout.confirmation');
 
     $app->get('/2fa/setup', [TwoFactorController::class, 'showSetup'])
         ->setName('2fa.setup')
@@ -93,6 +104,7 @@ return static function (Slim\App $app): void {
         $group->post('/products/{id}/image', [ProductsController::class, 'uploadImage'])
             ->setName('admin.products.image');
 
+
         // TODO (future labs): Add CRUD routes for products, categories, orders, users
         $group->get('/products', [ProductsController::class, 'index'])
             ->setName('admin.products.index');
@@ -129,6 +141,28 @@ return static function (Slim\App $app): void {
         $group->post('/users/{id}/delete', [UserController::class, 'delete'])->setName('admin.users.delete');
         $group->get('/users/{id}/resetpassword', [UserController::class, 'editPassword'])->setName('admin.users.editpassword');
         $group->post('/users/{id}/resetpassword', [UserController::class, 'resetpassword'])->setName('admin.users.resetpassword');
+
+        $group->get('/transactions', [TransactionsController::class, 'index'])
+            ->setName('admin.transactions.index');
+        $group->get('/transactions/{id}/edit', [TransactionsController::class, 'edit'])
+            ->setName('admin.transactions.edit');
+        $group->post('/transactions/{id}', [TransactionsController::class, 'update'])
+            ->setName('admin.transactions.update');
+        $group->post('/transactions/{id}/delete', [TransactionsController::class, 'delete'])
+            ->setName('admin.transactions.delete');
+
+        $group->get('/customers', [CustomersController::class, 'index'])
+            ->setName('admin.customers.index');
+        $group->get('/customers/{id}/edit', [CustomersController::class, 'edit'])
+            ->setName('admin.customers.edit');
+        $group->post('/customers/{id}', [CustomersController::class, 'update'])
+            ->setName('admin.customers.update');
+        $group->post('/customers/{id}/delete', [CustomersController::class, 'delete'])
+            ->setName('admin.customers.delete');
+        $group->get('/customers/add', [CustomersController::class, 'add'])
+            ->setName('admin.customers.add');
+        $group->post('/customers', [CustomersController::class, 'insert'])
+            ->setName('admin.customers.insert');
         // $group->get('/categories', [CategoriesController::class, 'index'])
         //     ->setName('admin.categories.index');
         // $group->get('/orders', [OrdersController::class, 'index'])

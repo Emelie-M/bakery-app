@@ -30,7 +30,7 @@ ViewHelper::loadHeader($title);
             <div class="card-body">
                 <h5 class="card-title">Quick Actions</h5>
                 <div class="d-grid gap-2">
-                    <a href="<?= APP_BASE_URL ?>/" class="btn btn-primary">Browse Products</a>
+                    <a href="<?= APP_BASE_URL ?>/products" class="btn btn-primary">Browse Products</a>
                     <form method="POST" action="<?= APP_BASE_URL ?>/logout">
                         <button type="submit" class="btn btn-outline-secondary w-100">Logout</button>
                     </form>
