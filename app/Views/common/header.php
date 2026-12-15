@@ -21,6 +21,7 @@ $page_title = $data['title'] ?? 'Home';
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="/bakery-app/assets/css/header.css">
     <link rel="stylesheet" href="/bakery-app/assets/css/homeView.css">
+    <link rel="stylesheet" href="/bakery-app/assets/css/login.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Molle:ital@1&display=swap');
     </style>

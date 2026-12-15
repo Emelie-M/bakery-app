@@ -1,0 +1,17 @@
+.loginHeader {
+    background-color: #f8e5db;
+    color: #8b5e3c;
+}
+
+.form-control {
+    background-color: white;
+}
+
+.btnLogin {
+    background-color: #f8e5db;
+    color: #cea38c;
+}
+
+.loginArea {
+    margin: 5em;
+}

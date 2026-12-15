@@ -26,7 +26,7 @@
         "review5": "Review #5",
         "review5Desc": "Soooo good !!!!!",
         "review6": "Review #6",
-        "review6Desc":  "This pastry is such an work of art !!!",
+        "review6Desc": "This pastry is such an work of art !!!",
         "review7": "Review #7",
         "review7Desc": "Super recommended! Delicious!",
         "aboutDesc2": "Just a girl making her dream come true bringing pastries from mexico to canada and much more around the world. follow us on instagram @coe.ursucre"
@@ -46,5 +46,14 @@
         "save": "Save",
         "cancel": "Cancel",
         "delete": "Delete"
+    },
+    "login": {
+        "title": "Login",
+        "email": "Email or Username",
+        "emailPlaceholder": "Enter your email or username",
+        "password": "Password",
+        "passwordPlaceholder": "Enter your password",
+        "noAcc": "Don't have an account?",
+        "accBtn": "Register here"
     }
 }

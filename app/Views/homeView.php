@@ -72,7 +72,7 @@ ViewHelper::loadHeader($page_title);
             <div class="d-flex flex-column justify-content-center text-end bg-subtle-warning p-9 bg-3 rounded-5 slides" style="min-height: 320px;">
                 <h3><?= hs(trans('home.about')) ?></h3>
                 <p class="fg-emphasis-secondary mb-3"><?= hs(trans('home.aboutDesc')) ?></p>
-                <div><a class="btn-solid theme-inverse" href="#"><?= hs(trans('home.aboutBtn')) ?></a></div>
+                <div><a class="btn-solid theme-inverse" href="#about"><?= hs(trans('home.aboutBtn')) ?></a></div>
             </div>
         </div>
     </div>
@@ -135,7 +135,7 @@ ViewHelper::loadHeader($page_title);
     </div>
 </div>
 <!--About us section-->
-<h2><?= hs(trans('home.about')) ?></h2>
+<h2 id="about"><?= hs(trans('home.about')) ?></h2>
 <p><?= hs(trans('home.aboutDesc2')) ?></p>
 <?php
 

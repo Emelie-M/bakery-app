@@ -94,3 +94,7 @@
     width: 1em;
     height: 10em;
 }
+
+.btn-sm {
+    background-color: #ba877a;
+}
