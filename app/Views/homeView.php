@@ -56,28 +56,27 @@ ViewHelper::loadHeader($page_title);
 <div id="carouselExampleContent" class="carousel slide">
     <div class="carousel-inner rounded-5">
         <div class="carousel-item active">
-            <div class="d-flex flex-column justify-content-center bg-subtle-primary p-9 bg-1 rounded-5" style="min-height: 320px;">
+            <div class="d-flex flex-column justify-content-center bg-subtle-primary p-9 bg-1 rounded-5 slides" style="min-height: 320px;">
                 <h1><?= hs(trans('home.welcome')) ?></h1>
                 <p><?= hs(trans('home.description')) ?></p>
-                <div><a class="btn-solid theme-primary" href="#">Get started</a></div>
             </div>
         </div>
         <div class="carousel-item">
-            <div class="d-flex flex-column justify-content-center text-center bg-subtle-success p-9 bg-2 rounded-5" style="min-height: 320px;">
-                <h3>Browse our product</h3>
-                <p class="fg-emphasis-secondary mb-3">Use utilities or custom CSS to size and theme each slide however you need.</p>
-                <div><a class="btn-solid theme-success" href="#">Learn more</a></div>
+            <div class="d-flex flex-column justify-content-center text-center bg-subtle-success p-9 bg-2 rounded-5 slides" style="min-height: 320px;">
+                <h3><?= hs(trans('home.browseTitle')) ?></h3>
+                <p class="fg-emphasis-secondary mb-3"><?= hs(trans('home.browseDesc')) ?></p>
+                <div><a class="btn-solid theme-success" href="<?= APP_BASE_URL ?>/products"><?= hs(trans('home.browseButton')) ?></a></div>
             </div>
         </div>
         <div class="carousel-item">
-            <div class="d-flex flex-column justify-content-center text-end bg-subtle-warning p-9 bg-3 rounded-5" style="min-height: 320px;">
-                <h3>About us</h3>
-                <p class="fg-emphasis-secondary mb-3">Combine custom content with controls, indicators, and the overlay layout.</p>
-                <div><a class="btn-solid theme-inverse" href="#">Browse examples</a></div>
+            <div class="d-flex flex-column justify-content-center text-end bg-subtle-warning p-9 bg-3 rounded-5 slides" style="min-height: 320px;">
+                <h3><?= hs(trans('home.about')) ?></h3>
+                <p class="fg-emphasis-secondary mb-3"><?= hs(trans('home.aboutDesc')) ?></p>
+                <div><a class="btn-solid theme-inverse" href="#about"><?= hs(trans('home.aboutBtn')) ?></a></div>
             </div>
         </div>
     </div>
-    <div class="d-flex justify-content-center gap-2">
+    <div class="d-flex justify-content-center gap-2 slideBTN">
         <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselExampleContent" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
             <span class="carousel-icon-prev" aria-hidden="true"></span>
             <span class="visually-hidden">Previous</span>
@@ -92,36 +91,52 @@ ViewHelper::loadHeader($page_title);
 <!--Thinking about a review section ?-->
 <div id="carouselMultiple" class="carousel slide" data-bs-ends="stop" style="--bs-carousel-items: 3; --bs-carousel-items-gap: 1rem;">
     <div class="d-flex justify-content-between align-items-center">
-        <h5 class="mb-0">Reviews</h5>
-        <div>
-            <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
-                <span class="carousel-icon-prev" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="next" style="--bs-carousel-control-icon-width: 1rem;">
-                <span class="carousel-icon-next" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
+        <h2 class="mb-0"><?= hs(trans('home.review')) ?></h2>
+    </div>
+    <div class="carousel-inner reviewBase">
+        <div class="carousel-item review active">
+            <h4><?= hs(trans('home.review1')) ?></h4>
+            <p><?= hs(trans('home.review1Desc')) ?></p>
+        </div>
+        <div class="carousel-item review">
+            <h4><?= hs(trans('home.review2')) ?></h4>
+            <p><?= hs(trans('home.review2Desc')) ?></p>
+        </div>
+        <div class="carousel-item review">
+            <h4><?= hs(trans('home.review3')) ?></h4>
+            <p><?= hs(trans('home.review3Desc')) ?></p>
+        </div>
+        <div class="carousel-item review">
+            <h4><?= hs(trans('home.review4')) ?></h4>
+            <p><?= hs(trans('home.review4Desc')) ?></p>
+        </div>
+        <div class="carousel-item review">
+            <h4><?= hs(trans('home.review5')) ?></h4>
+            <p><?= hs(trans('home.review5Desc')) ?></p>
+        </div>
+        <div class="carousel-item review">
+            <h4><?= hs(trans('home.review6')) ?></h4>
+            <p><?= hs(trans('home.review6Desc')) ?></p>
+        </div>
+        <div class="carousel-item review">
+            <h4><?= hs(trans('home.review7')) ?></h4>
+            <p><?= hs(trans('home.review7Desc')) ?></p>
         </div>
     </div>
-    <div class="carousel-inner">
-        <div class="carousel-item active">
-            <h4>Review</h4>
-            <p>Super super super delicious. love it so much</p>
-        </div>
-        <div class="carousel-item">
-            <h4>Review</h4>
-        </div>
-        <div class="carousel-item"><img src="..." class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item"><img src="..." class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item"><img src="..." class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item"><img src="..." class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item"><img src="..." class="d-block w-100 rounded-5" alt="..."></div>
+    <div>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
+            <span class="carousel-icon-prev" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="next" style="--bs-carousel-control-icon-width: 1rem;">
+            <span class="carousel-icon-next" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
     </div>
 </div>
 <!--About us section-->
-<h2>About us</h2>
-<p> </p>
+<h2 id="about"><?= hs(trans('home.about')) ?></h2>
+<p><?= hs(trans('home.aboutDesc2')) ?></p>
 <?php
 
 ViewHelper::loadJsScripts();

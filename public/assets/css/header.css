@@ -16,6 +16,8 @@ body {
     font-weight: 400;
     font-style: italic;
     color: #907e65;
+    border-bottom: 0.5em #907e65 solid;
+    margin-bottom: 2em;
 }
 
 .header > a {
@@ -47,4 +49,8 @@ body {
 .navbar .nav-link:hover {
     background-color: #f8eeea;
     border-radius: 8px;
+}
+
+.alert {
+    background-color: #f8eeea9c;
 }

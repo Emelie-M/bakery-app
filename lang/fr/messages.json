@@ -6,8 +6,30 @@
     },
     "home": {
         "title": "Accueil",
-        "welcome": "Bienvenue dans notre boutique en ligne",
-        "description": "Parcourez nos produits et profitez de vos achats."
+        "welcome": "Bienvenue chez Coeur Sucré",
+        "description": "De délicieuses pâtisseries du monde entier",
+        "browseTitle": "Découvrez nos pâtisseries",
+        "browseDesc": "Un grand choix de pâtisseries à découvrir",
+        "browseButton": "Magasiner maintenant",
+        "about": "À propos de nous",
+        "aboutDesc": "Apprenez-en plus sur notre boutique :)",
+        "aboutBtn": "Découvrir",
+        "review": "Avis",
+        "review1": "Avis #1",
+        "review1Desc": "Super super super délicieux. J'adore tellement !",
+        "review2": "Avis #2",
+        "review2Desc": "Je recommande fortement, délicieux !!",
+        "review3": "Avis #3",
+        "review3Desc": "Le gâteau tres leches est la meilleure chose que j'aie goûtée depuis toutes ces années où j'ai vécu à Montréal. Sans aucun doute, la meilleure chose ici.",
+        "review4": "Avis #4",
+        "review4Desc": "Délicieuses pâtisseries !! :) Je recommande à 100 % !!",
+        "review5": "Avis #5",
+        "review5Desc": "Trop bon !!!!!",
+        "review6": "Avis #6",
+        "review6Desc": "Cette pâtisserie est une véritable œuvre d'art !!!",
+        "review7": "Avis #7",
+        "review7Desc": "Je recommande fortement ! Délicieux !",
+        "aboutDesc2": "Juste une fille qui réalise son rêve en apportant des pâtisseries du Mexique au Canada et de bien d'autres endroits dans le monde. Suivez-nous sur Instagram @coe.ursucre"
     },
     "locale": {
         "en": "English",
@@ -24,5 +46,14 @@
         "save": "Enregistrer",
         "cancel": "Annuler",
         "delete": "Supprimer"
+    },
+    "login": {
+        "title": "Connexion",
+        "email": "Courriel ou nom d'utilisateur",
+        "emailPlaceholder": "Entrez votre courriel ou nom d'utilisateur",
+        "password": "Mot de passe",
+        "passwordPlaceholder": "Entrez votre mot de passe",
+        "noAcc": "Vous n'avez pas de compte ?",
+        "accBtn": "Inscrivez-vous ici"
     }
 }
